@@ -1,0 +1,27 @@
+name = "test-forge"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Serve the React SPA as static assets
+[assets]
+directory = "./frontend/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# Backend container configuration
+[[containers]]
+class_name = "Backend"
+image = "./backend/Dockerfile"
+instance_type = "standard-1"
+max_instances = 3
+
+# Durable Object binding for the container
+[[durable_objects.bindings]]
+class_name = "Backend"
+name = "BACKEND"
+
+# Required migration for SQLite-backed Durable Objects
+[[migrations]]
+new_sqlite_classes = ["Backend"]
+tag = "v1"
